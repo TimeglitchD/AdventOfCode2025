@@ -2,7 +2,7 @@ import addFileUpload from './addFileUpload.js';
 
 async function days() {
     let day = 1;
-    let endDay = 4;
+    let endDay = 5;
     let dayModule;
     while (day <= endDay) {
         try {
