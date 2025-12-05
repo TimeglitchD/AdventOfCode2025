@@ -1,4 +1,5 @@
 export default function run(content) {
+
     let prevAbs = 50;
     let timesFinalPositionAtZero = 0;
     let timesPassedZero = 0;
@@ -30,5 +31,10 @@ export default function run(content) {
         prevAbs = newAbs;
     }
 
-    return `Part one: ${timesFinalPositionAtZero}, Part two: ${timesPassedZero + timesFinalPositionAtZero}`;
+    return {
+        textDay: function(){
+        return `Part one: ${timesFinalPositionAtZero}, Part two: ${timesPassedZero + timesFinalPositionAtZero}`;
+        }
+    }
+
 }

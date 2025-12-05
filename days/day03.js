@@ -34,5 +34,9 @@ export default function run(content) {
         resultPartTwo += value2;
     }
 
-    return `Part one: ${resultPartOne}, Part two: ${resultPartTwo}`;
+    return {
+        textDay: function () {
+            return `Part one: ${resultPartOne}, Part two: ${resultPartTwo}`;
+        }
+    }
 }

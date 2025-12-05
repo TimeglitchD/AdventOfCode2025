@@ -68,5 +68,9 @@ export default function run(content) {
     // Print the final grid
     console.log(grid.map(row => row.join('')).join('\n'));
 
-    return `Part one: ${resultPartOne}, Part two: ${resultPartTwo}, (open console to see grid snapshots)`;
+    return {
+        textDay: function () {
+            return `Part one: ${resultPartOne}, Part two: ${resultPartTwo}, (open console to see grid snapshots)`;
+        }
+    }
 }

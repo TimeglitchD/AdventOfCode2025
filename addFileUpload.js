@@ -17,8 +17,23 @@ export default function addFileUpload(day, callback){
             reader.onload = function(e) {
                 const content = e.target.result;
                 const result = callback(content);
+                if(result === null || typeof result !== "object"){
+                    return;
+                }
+                const animateButton = document.createElement('button');
+                const animateDiv = document.createElement('div');
+                if (typeof result.animateDay === 'function') {
+                    animateButton.textContent = 'Animate';
+                    animateButton.onclick = () => {
+                        animateDiv.innerHTML = '';
+                        result.animateDay(animateDiv);
+                    }
+                    resultDiv.appendChild(animateButton);
+                }
+                resultDiv.innerHTML = '';
+                resultDiv.textContent = `${result.textDay()}`;
+                resultDiv.appendChild(animateDiv);
                 // place result under the upload button
-                resultDiv.textContent = `${result}`;
 
             };
             reader.readAsText(file);

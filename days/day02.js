@@ -82,5 +82,9 @@ export default function run(content) {
     let sumTwo = 0n;
     for (const k of foundPartTwo) sumTwo += BigInt(k);
 
-    return `Part one: ${sumOne.toString()}, Part two: ${sumTwo.toString()}`;
+    return {
+        textDay: function () {
+            return `Part one: ${sumOne.toString()}, Part two: ${sumTwo.toString()}`;
+        }
+    }
 }

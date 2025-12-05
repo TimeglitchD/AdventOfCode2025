@@ -52,5 +52,9 @@ export default function run(content) {
         }
     }
 
-    return `Part one: ${freshIds.size}, Part two: ${allFreshCount.toString()}`;
+    return {
+        textDay: function () {
+            return `Part one: ${freshIds.size}, Part two: ${allFreshCount.toString()}`;
+        }
+    }
 }
