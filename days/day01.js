@@ -1,36 +1,34 @@
 export default function run(content) {
-    let position = 50;
-    let previousPosition = 50;
+    let prevAbs = 50;
     let timesFinalPositionAtZero = 0;
     let timesPassedZero = 0;
 
-    const moves = content.split('\n');
-    moves.forEach(move => {
+    const moves = content.split('\n').map(s => s.trim()).filter(Boolean);
+
+    for (const move of moves) {
         const direction = move.charAt(0);
         const distance = parseInt(move.slice(1), 10);
+        if ((direction !== 'L' && direction !== 'R') || Number.isNaN(distance) || distance === 0) continue;
 
-        // check how many times we pass and/or land on zero during the move
-        for (let step = 1; step <= distance; step++) {
-            if (direction === 'L') {
-                previousPosition = position;
-                position = (position - 1 + 100) % 100; // move left one step with wrap
-            } else if (direction === 'R') {
-                previousPosition = position;
-                position = (position + 1) % 100; // move right one step with wrap
-            }
+        const delta = direction === 'R' ? distance : -distance;
+        const newAbs = prevAbs + delta;
 
-            if (position === 0) {
-                timesPassedZero += 1;
-            }
+        let crossings = 0;
+        if (delta > 0) {
+            crossings = Math.floor(newAbs / 100) - Math.floor(prevAbs / 100);
+        } else if (delta < 0) {
+            crossings = Math.floor((prevAbs - 1) / 100) - Math.floor((newAbs - 1) / 100);
         }
 
-        if (position === 0) {
+        timesPassedZero += crossings;
+
+        if (newAbs % 100 === 0) {
             timesFinalPositionAtZero += 1;
             timesPassedZero -= 1;
-
         }
 
+        prevAbs = newAbs;
+    }
 
-    });
     return `Part one: ${timesFinalPositionAtZero}, Part two: ${timesPassedZero + timesFinalPositionAtZero}`;
 }
